@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Seni Öptüğüm Sokak</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #3a0a0a, #8b0000);
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+            padding: 50px;
+            color: #fff;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: white;
+            letter-spacing: 2px;
+        }
+
+        p {
+            color: #f2f2f2;
+            font-size: 18px;
+        }
+
+        .kutu {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            color: #333333;
+            background-color: white;
+            width: 300px;
+            margin: 40px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .hediye {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            position: relative;
+            cursor: pointer;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            display: inline-block;
+        }
+
+        .kapak {
+            position: absolute;
+            inset: 0;
+            background-color: #8b0000;
+            color: white;
+            font-size: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            transition: transform 0.6s ease;
+            backface-visibility: hidden;
+        }
+
+        .hediye img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hediye.open .kapak {
+            transform: rotateY(180deg);
+        }
+
+        .kalp {
+            position: absolute;
+            font-size: 24px;
+            animation: yukari 1.2s ease forwards;
+        }
+
+        @keyframes yukari {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100px); opacity: 0; }
+        }
+
+        #muzikBtn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 14px;
+            font-size: 16px;
+            border-radius: 10px;
+            background-color: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.4);
+            color: white;
+            cursor: pointer;
+            z-index: 9999;
+        }
+
+        #gunun-sorusu button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            background-color: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        #soruKart {
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            display: none;
+        }
+
+        #kalpler {
+            position: fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            pointer-events:none;
+            overflow:hidden;
+        }
+
+        #kilit {
+            position: fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .kilit-kutu {
+            background: #8b0000;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .kilit-kutu input {
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            margin: 10px 0;
+        }
+
+        .kilit-kutu button {
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            background-color: #fff;
+            color: #8b0000;
+        }
+
+        #hata {
+            display: none;
+            color: yellow;
+        }
+    </style>
+</head>
+<body>
+
+<div id="kilit">
+    <div class="kilit-kutu">
+        <h2>Giriş</h2>
+        <input type="password" id="sifre" placeholder="Şifre">
+        <button onclick="kontrol()">Gir</button>
+        <p id="hata">Yanlış şifre</p>
+    </div>
+</div>
+
+<h1>Seni Öptüğüm Sokak</h1>
+
+<div id="sayac">
+    <p>Sevgili olduğumuz süre</p>
+    <h2 id="sure">0 gün 0 saat 0 dakika 0 saniye</h2>
+</div>
+
+<div class="takvim">
+    <div class="hediye" onclick="ac(this)">
+        <div class="kapak">1</div>
+        <img src="foto1.jpg" alt="anı">
+        <div class="kalpler"></div>
+    </div>
+    <div class="hediye" onclick="ac(this)">
+        <div class="kapak">2</div>
+        <img src="foto2.JPG" alt="anı">
+        <div class="kalpler"></div>
+    </div>
+    <div class="hediye" onclick="ac(this)">
+        <div class="kapak">3</div>
+        <img src="foto3.jpg" alt="anı">
+        <div class="kalpler"></div>
+    </div>
+    <div class="hediye" onclick="ac(this)">
+        <div class="kapak">4</div>
+        <img src="foto4.jpg" alt="anı">
+        <div class="kalpler"></div>
+    </div>
+    <div class="hediye" onclick="ac(this)">
+        <div class="kapak">5</div>
+        <img src="foto5.jpg" alt="anı">
+        <div class="kalpler"></div>
+    </div>
+    <div class="hediye" onclick="ac(this)">
+        <div class="kapak">6</div>
+        <img src="foto6.jpg" alt="anı">
+        <div class="kalpler"></div>
+    </div>
+</div>
+
+<div id="kalpler"></div>
+
+<audio id="muzik" loop>
+    <source src="muzik.mp3" type="audio/mpeg">
+</audio>
+
+<button id="muzikBtn">🔊 Müziği Aç</button>
+
+<div id="gunun-sorusu">
+    <button id="soruBtn">Günün Sorusu</button>
+    <div id="soruKart">
+        <p id="soruMetni"></p>
+    </div>
+</div>
+
+<script>
+function ac(kutu) {
+    kutu.classList.toggle("open");
+}
+
+const DOGRU_SIFRE = "210825";
+
+function kalpPatlat() {
+    const alan = document.getElementById("kalpler");
+
+    for (let i = 0; i < 15; i++) {
+        const kalp = document.createElement("div");
+        kalp.className = "kalp";
+        kalp.innerText = "❤";
+        kalp.style.left = Math.random() * 100 + "vw";
+        kalp.style.top = Math.random() * 100 + "vh";
+        kalp.style.animationDelay = Math.random() * 0.3 + "s";
+        alan.appendChild(kalp);
+        setTimeout(() => kalp.remove(), 1200);
+    }
+}
+
+function kontrol() {
+    const girilen = document.getElementById("sifre").value;
+    const hata = document.getElementById("hata");
+    const muzik = document.getElementById("muzik");
+
+    if (girilen === DOGRU_SIFRE) {
+        kalpPatlat();
+        muzik.volume = 0.5;
+        muzik.play().catch(e => console.log("Müzik çalamadı:", e));
+        setTimeout(() => {
+            document.getElementById("kilit").style.display = "none";
+        }, 400);
+    } else {
+        hata.style.display = "block";
+    }
+}
+
+document.getElementById("sifre").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+        kontrol();
+    }
+});
+
+// Sayacı oluştur
+const baslangic = new Date("2025-08-21T00:00:00");
+function sayaciGuncelle() {
+    const simdi = new Date();
+    const fark = simdi - baslangic;
+    const gun = Math.floor(fark / (1000 * 60 * 60 * 24));
+    const saat = Math.floor((fark / (1000 * 60 * 60)) % 24);
+    const dakika = Math.floor((fark / (1000 * 60)) % 60);
+    const saniye = Math.floor((fark / 1000) % 60);
+    document.getElementById("sure").innerText =
+        `${gun} gün ${saat} saat ${dakika} dakika ${saniye} saniye`;
+}
+sayaciGuncelle();
+setInterval(sayaciGuncelle, 1000);
+
+// DOM yüklendiğinde
+document.addEventListener("DOMContentLoaded", function() {
+
+    const sorular = [
+        "Benimle ilgili seni ilk etkileyen şey neydi?",
+        "İlk konuştuğumuz günü hatırlıyor musun?",
+        "Benim hangi halim seni en çok gülümsetiyor?",
+        "Birlikte yaşadığımız en huzurlu an hangisiydi?",
+        "Benim hangi huyum sana kendini evde gibi hissettiriyor?",
+        "İlk buluşmamızdan aklında kalan tek şey ne?",
+        "Beni düşündüğünde aklına gelen ilk kelime ne?",
+        "Birlikte sustuğumuz ama mutlu olduğumuz bir an var mı?",
+        "Benim sana en çok benzediğim an hangisi?",
+        "İlk kez bana gerçekten bağlandığını ne zaman hissettin?"
+        // 100+ soru burada devam edebilir
+    ];
+
+    const btn = document.getElementById("soruBtn");
+    const kart = document.getElementById("soruKart");
+    const metin = document.getElementById("soruMetni");
+
+    btn.addEventListener("click", function () {
+        const rastgele = sorular[Math.floor(Math.random() * sorular.length)];
+        metin.innerText = rastgele;
+        kart.style.display = "block";
+    });
+
+    // Müzik butonu
+    const muzik = document.getElementById("muzik");
+    const muzikBtn = document.getElementById("muzikBtn");
+
+    muzikBtn.addEventListener("click", function() {
+        if (muzik.paused) {
+            muzik.play().catch(err => console.log("Müzik çalamadı:", err));
+            muzikBtn.innerText = "🔊";
+        } else {
+            muzik.pause();
+            muzikBtn.innerText = "🔇";
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>

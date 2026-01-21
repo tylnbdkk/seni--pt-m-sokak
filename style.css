@@ -1,0 +1,357 @@
+body {
+  background: linear-gradient(135deg, #3a0a0a, #8b0000);
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    padding: 50px;
+    animation: fadeIn 1.2s ease forwards;
+
+
+
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    margin-bottom: 10px;
+    color: white;
+    letter-spacing: 3px;
+    font-size: 48px;
+    
+}
+
+p {
+    color: #f2f2f2;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.hediye {
+    width: 200px;
+    height: 200px;
+    margin: 40px auto;
+    position: relative;
+    cursor: pointer;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* Kapalı hali */
+.kapak {
+    position: absolute;
+    inset: 0;
+    background-color: #8b0000;
+    color: white;
+    font-size: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    transition: transform 0.6s ease;
+    backface-visibility: hidden;
+
+}
+
+/* Foto */
+.hediye img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Açık hali */
+.hediye.open .kapak {
+    transform: rotateY(180deg);
+}
+.takvim {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 700px;
+    margin: 50px auto;
+}
+.hediye {
+    transition: transform 0.3s ease;
+}
+.hediye.open {
+    box-shadow: 0 0 25px rgba(255, 182, 193, 0.6);
+}
+.hediye:hover {
+    transform: translateY(-5px);
+}
+.kalpler {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 24px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Açılınca kalpler çıksın */
+.hediye.open .kalpler {
+    animation: kalpUcus 1.5s ease forwards;
+}
+
+@keyframes kalpUcus {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 0) scale(0.8);
+    }
+    30% {
+        opacity: 1;
+    }
+    60% {
+        transform: translate(-40%, -30px) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-60%, -70px) scale(1.2);
+    }
+}
+@media (max-width: 600px) {
+    .takvim {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+#kilit {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #3a0a0a, #8b0000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.kilit-kutu {
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    width: 280px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.kilit-kutu h2 {
+    margin-bottom: 15px;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.kilit-kutu input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.kilit-kutu button {
+    width: 100%;
+    padding: 10px;
+    background-color: #8b0000;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#hata {
+    display: none;
+    color: #8b0000;
+    margin-top: 10px;
+    font-size: 14px;
+}
+#kalpler {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10000;
+}
+
+.kalp {
+    position: absolute;
+    font-size: 24px;
+    animation: patla 1.2s ease-out forwards;
+}
+
+@keyframes patla {
+    0% {
+        transform: scale(0.2) translateY(0);
+        opacity: 1;
+    }
+    70% {
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.5) translateY(-120px);
+        opacity: 0;
+    }
+}
+#sayac {
+    margin-top: 30px;
+    color: white;
+    animation: fadeIn 2s ease;
+}
+
+#sayac p {
+    font-size: 16px;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+#sayac h2 {
+    font-size: 26px;
+    margin-top: 8px;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+#gunun-sorusu {
+    margin-top: 60px;
+    text-align: center;
+}
+
+#soruBtn {
+    background-color: transparent;
+    border: 1px solid rgba(255,255,255,0.5);
+    color: white;
+    padding: 12px 24px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 30px;
+}
+
+#soruKart {
+    margin-top: 25px;
+    background: rgba(255,255,255,0.95);
+    padding: 20px;
+    border-radius: 14px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#soruKart p {
+    color: #3a0a0a;
+    font-size: 18px;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.gizli {
+    display: none;
+}
+#muzikBtn {
+   position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 14px;
+    font-size: 16px;
+    border-radius: 10px;
+    background-color: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white;
+    cursor: pointer;
+    z-index: 9999;  /* en üstte olsun */
+}
+/* Mobil uyumlu ayarlar */
+@media (max-width: 768px) {
+    body {
+        padding: 20px;
+    }
+
+    .hediye {
+        width: 120px;
+        height: 120px;
+        margin: 15px;
+    }
+
+    .kapak {
+        font-size: 32px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    p {
+        font-size: 16px;
+    }
+
+    #sayac h2 {
+        font-size: 18px;
+    }
+
+    #muzikBtn {
+        bottom: 15px;
+        right: 15px;
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    #gunun-sorusu button {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    #soruKart {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hediye {
+        width: 100px;
+        height: 100px;
+        margin: 10px;
+    }
+
+    .kapak {
+        font-size: 24px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    #sayac h2 {
+        font-size: 16px;
+    }
+
+    #muzikBtn {
+        bottom: 10px;
+        right: 10px;
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    #gunun-sorusu button {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    #soruKart {
+        font-size: 12px;
+    }
+}
